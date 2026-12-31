@@ -1,5 +1,6 @@
-// Le mannequin du jour (à activer dans le profil) : dès qu'une tenue est choisie, son image portée se crée toute seule, en arrière-plan.
+// Le mannequin : une fois ta tenue choisie, un bouton crée son image portée. Activé dans le profil, il se crée tout seul.
 import { signature } from './moteur.js'
+import { estChoisie } from './regles.js'
 import { annoncer, changer, etat, lecture, stock } from './etat.js'
 import { messageErreur } from './ia.js'
 import { preparerPhoto } from './images.js'
@@ -11,9 +12,13 @@ export const MAX_PAR_JOUR = 1 // une image automatique par journée
 
 export const essaiDe = (essais, items) => essais.find(x => signature(x.items) === signature(items))
 
+/** Une simple idée n'a pas droit à une image : elles sont peu nombreuses chaque jour. */
+export const estValidee = tenue => estChoisie(tenue) || Boolean(tenue?.porteeLe)
+
 /** La tenue à habiller maintenant, ou null. Fonction pure. */
 export function aHabiller({ ia, profil, enPreparation, occupe, tenues, essais, date, mannequin }) {
-  const items = tenues.find(t => t.id === date)?.items
+  const tenue = tenues.find(t => t.id === date)
+  const items = estValidee(tenue) ? tenue.items : null
   if (!ia || !profil.mannequin || occupe || !items?.length || mannequin.cours) return null
   if (enPreparation.some(v => ['attente', 'encours'].includes(v.rendu))) return null // les vêtements d'abord
   if (essaiDe(essais, items) || mannequin.echecs[signature(items)]) return null
@@ -38,7 +43,7 @@ async function creer(items, jour) {
 /** Habille le mannequin. Une seule image à la fois ; le site reste utilisable pendant ce temps. */
 export async function habiller(items, jour = '') {
   if (!etat.ia || !items.length) return
-  if (etat.mannequin.cours) { annoncer('Un mannequin est déjà en préparation. Le tien suivra juste après.'); return }
+  if (etat.mannequin.cours) { annoncer('Un mannequin est déjà en préparation. Réessaie dans un instant.'); return }
   const cle = signature(items)
   const { [cle]: _, ...echecs } = etat.mannequin.echecs
   noter({ cours: cle, echecs })

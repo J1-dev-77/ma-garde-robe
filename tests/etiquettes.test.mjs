@@ -19,7 +19,7 @@ test('une tenue faite par les règles porte un nom parlant', () => {
   assert.equal(nommerTenue(['a', 'b'], [{ ...pull, nom: 'Chemise Oxford' }, chino]), 'Chemise blanche et chino beige')
 })
 
-const base = { ia: true, profil: { mannequin: true }, enPreparation: [], occupe: '', date: 'j', essais: [], tenues: [{ id: 'j', items: ['a', 'b'] }], mannequin: { cours: '', echecs: {} } }
+const base = { ia: true, profil: { mannequin: true }, enPreparation: [], occupe: '', date: 'j', essais: [], tenues: [{ id: 'j', items: ['a', 'b'], choisieLe: 1 }], mannequin: { cours: '', echecs: {} } }
 test('le mannequin du jour se crée une seule fois par tenue', () => {
   assert.deepEqual(aHabiller(base), ['a', 'b'])
   assert.equal(aHabiller({ ...base, essais: [{ items: ['b', 'a'] }] }), null)

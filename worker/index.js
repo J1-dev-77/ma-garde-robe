@@ -112,7 +112,7 @@ async function image(requete, env) {
   const usage = formulaire.get('usage')
   const photos = formulaire.getAll('photo')
   if (!consigneValide(consigne) || !Object.hasOwn(USAGES, usage) || !photos.length || photos.length > MAX_PHOTOS_IA || !photos.every(referenceValide)) throw new Refus(400, 'demande_refusee')
-  if (await depasse(env, `images ${usage} ${jour()}`, env[USAGES[usage].limite])) throw new Refus(429, 'quota_du_jour')
+  if (await depasse(env, `images ${usage} ${jour()}`, env[USAGES[usage].limite])) throw new Refus(429, usage === 'mannequin' ? 'mannequins_du_jour' : 'quota_du_jour')
   const resultat = await creerImage(env, { modele: env[USAGES[usage].modele], consigne, photos, format: formulaire.get('format') })
   if (resultat.code) throw new Refus(502, resultat.code)
   return json({ image: resultat.image })

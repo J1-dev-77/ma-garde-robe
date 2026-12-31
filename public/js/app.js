@@ -23,6 +23,7 @@ import { ficheLook, ficheMeteo, vueProfil } from './vues/divers.js'
 import { vueEssayage } from './vues/essayage.js'
 import * as essayage from './essayage.js'
 import { habiller, mannequinDuJour } from './mannequin.js'
+import { descriptionApres } from './planche.js'
 import { brancherCamera, declencher, fermerCamera, ouvrirCamera } from './camera.js'
 import { morph } from './morph.js'
 import { icone } from './vues/commun.js'
@@ -96,7 +97,7 @@ function validerFiche(form) {
     pluie: champs.has('pluie'), sport: champs.has('sport'), motif: champs.has('motif'),
   })
   const img = [v.propre, v.decoupe, v.original].find(id => id && id === champs.get('img'))
-  return ecrire(stock.modifier('vetements', v.id, { ...fiche, ...(img && { img }), dispo: !champs.has('lavage'), aVerifier: false }))
+  return ecrire(stock.modifier('vetements', v.id, { ...fiche, description: descriptionApres(v, fiche.couleurs), ...(img && { img }), dispo: !champs.has('lavage'), aVerifier: false }))
 }
 
 /** N'envoie que les champs touchés ici : un réglage changé sur un autre appareil n'est pas remis à l'ancienne valeur. */
@@ -163,7 +164,10 @@ const ACTIONS = {
   'jeu-oui': () => envoyerCarte(true, jeu.repondre),
   'jeu-non': () => envoyerCarte(false, jeu.repondre),
   'jeu-elire': b => jeu.elire(b.dataset.cle),
-  habiller: () => habiller(tenueDuJour()?.items ?? [], lecture().date),
+  habiller: () => {
+    document.querySelector('.vedette .figure')?.scrollIntoView({ block: 'nearest', behavior: 'instant' }) // le bouton peut être loin sous l'image
+    return habiller(tenueDuJour()?.items ?? [], lecture().date)
+  },
   defiler: b => $('carrousel').scrollBy({ left: Number(b.dataset.sens) * $('carrousel').firstElementChild.offsetWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }),
   porter: b => porter(Number(b.dataset.i)),
   refuser: b => { const p = proposition(b); if (p) ouvrirFiche(ficheRefus(Number(b.dataset.i), p.items, etat.vetements)) },

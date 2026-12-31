@@ -25,9 +25,20 @@ function porter(v, tenue) {
   return v.cat === 'accessoire' ? ', worn in its usual place' : ''
 }
 
+const MAX_DETAIL = 220
+/** Première phrase de la description : la suite parle parfois de la photo ou d'une pièce voisine. À défaut, le nom. */
+function detail(v) {
+  const [phrase] = (v.description ?? '').split(/\.(?:\s|$)/)
+  return phrase && !/\bimage\b/i.test(phrase) ? `: ${phrase.slice(0, MAX_DETAIL)}` : ` ("${v.nom}")`
+}
+
+/** Couleurs corrigées à la main : l'ancienne description les contredirait. */
+export const descriptionApres = (v, couleurs) =>
+  ([...couleurs].sort().join() === [...(v.couleurs ?? [])].sort().join() ? v.description ?? '' : '')
+
 export function consigne(tenue) {
   const lignes = repartir(tenue).flatMap((groupe, i) => groupe.map(v =>
-    `- the ${couleursEn(v)} ${v.cat === 'chaussures' ? 'pair of shoes' : PIECES_EN[v.cat]} from image ${i} ("${v.nom}")${porter(v, tenue)}`))
+    `- the ${couleursEn(v)} ${v.cat === 'chaussures' ? 'pair of shoes' : PIECES_EN[v.cat]} from image ${i}${detail(v)}${porter(v, tenue)}`))
   return `Realistic full-length fashion photo, front view, of a matte white faceless shop-window mannequin standing on a plain light grey studio background.
 It wears exactly these ${lignes.length} items and nothing else:
 ${lignes.join('\n')}

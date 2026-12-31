@@ -37,7 +37,7 @@ function vueReglages(e) {
       <label for="g-heure">Choisir ma tenue du lendemain à</label><select id="g-heure" name="heureSoir">${options(HEURES.map(h => [h, `${h} h`]), p.heureSoir)}</select>
       <label for="g-style">Mon style</label><textarea id="g-style" name="style" rows="3" maxlength="400" placeholder="Simple et décontracté, coupes amples, couleurs sobres…">${esc(p.style)}</textarea>
       <label for="g-eviter">Ce que je n’aime pas</label><textarea id="g-eviter" name="eviter" rows="3" maxlength="400" placeholder="Pas de total look noir, jamais de chemise le week-end…">${esc(p.eviter)}</textarea>
-      <label class="case"><input type="checkbox" name="mannequin"${p.mannequin ? ' checked' : ''}> Créer le mannequin du jour (une image par jour, une fois les vêtements prêts)</label>
+      <label class="case"><input type="checkbox" name="mannequin"${p.mannequin ? ' checked' : ''}> Créer le mannequin tout seul dès que je choisis ma tenue (une image par jour)</label>
     </section><section class="bloc"><h3>Ma semaine type</h3><div class="semaine">${JOURS.map((j, i) =>
       `<label for="g-j${i}">${j}</label><select id="g-j${i}" name="j${i}">${options(Object.entries(OCCASIONS).map(([k, o]) => [k, o.nom]), p.semaine[i])}</select>`).join('')}</div></section></form>
     <div class="colonnes" id="blocs-profil">${blocsProfil(e)}</div>

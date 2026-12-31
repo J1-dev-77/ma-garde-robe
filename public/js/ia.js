@@ -11,7 +11,8 @@ const RAISONS_IA = { chaud: 'tenait trop chaud', froid: 'pas assez chaud', habil
 const MESSAGES = {
   connexion: 'Ta session a expiré : recharge la page pour entrer ton mot de passe.',
   hors_ligne: 'Pas de connexion internet. Réessaie dans un instant.',
-  quota_du_jour: 'le quota gratuit du jour est atteint. Il se recharge pendant la nuit.',
+  quota_du_jour: 'le quota gratuit de l’IA est atteint. Réessaie ce soir ou demain.',
+  mannequins_du_jour: 'tu as créé tous tes mannequins du jour. Le compteur repart cette nuit.',
   surcharge: 'l’IA est très demandée en ce moment. Réessaie dans quelques minutes.',
   limite_du_jour: 'la limite quotidienne de sécurité du site est atteinte. Réessaie demain.',
   demande_refusee: 'l’IA a refusé cette demande. Essaie avec une autre photo.',

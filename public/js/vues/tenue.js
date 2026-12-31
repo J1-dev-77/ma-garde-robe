@@ -3,7 +3,7 @@ import { CATEGORIES, manques, plage, signature } from '../moteur.js'
 import { blocLavage } from './suivi.js'
 import { vueChoix } from './choix.js'
 import { vueSemaine } from './semaine.js'
-import { essaiDe } from '../mannequin.js'
+import { essaiDe, estValidee } from '../mannequin.js'
 import { urlPhoto } from '../stock.js'
 import { PORTANT, attente, boutonsPhoto, esc, icone, image, jourLong, listeManques, majuscule, piecesDe, pucesOccasion, silhouette } from './commun.js'
 
@@ -16,15 +16,21 @@ function accueil(e) {
     <p>${e.vetements.length ? 'Ajoute ces pièces pour recevoir des tenues complètes.' : 'Photographie quelques hauts, bas et chaussures, une pièce par photo. Le site les reconnaît, puis prépare tes tenues.'}</p>${boutonsPhoto()}</div>`
 }
 
-/** L'image de la tenue : le mannequin dès qu'il est prêt, sinon les pièces assemblées. */
-function figure(e, items) {
-  const essai = essaiDe(e.essais, items)
-  if (essai) return `<figure class="figure" data-k="mannequin"><img src="${esc(urlPhoto(essai.img))}" alt="Mannequin portant la tenue"></figure>`
-  const cle = signature(items)
+const boutonHabiller = (e, nom, classe = '') => `<button${classe && ` class="${classe}"`} data-act="habiller"${e.mannequin.cours ? ' disabled' : ''}>${nom}</button>`
+
+function legende(e, tenue, cle, essai) {
   const echec = e.mannequin.echecs[cle]
-  const legende = e.mannequin.cours === cle ? '<figcaption class="attente" role="status">Ton mannequin s’habille…</figcaption>'
-    : echec ? `<figcaption>${esc(echec)} <button class="lien" data-act="habiller">Réessayer</button></figcaption>` : ''
-  return `<figure class="figure${e.mannequin.cours === cle ? ' creation' : ''}" data-k="pieces">${silhouette(items, e.vetements)}${legende}</figure>`
+  if (e.mannequin.cours === cle) return '<figcaption class="attente" role="status">Ton mannequin s’habille… Garde cette page ouverte.</figcaption>'
+  if (echec) return `<figcaption role="status">${esc(majuscule(echec))} ${boutonHabiller(e, 'Réessayer', 'lien')}</figcaption>`
+  return e.ia && !essai && estValidee(tenue) ? `<p class="voir">${boutonHabiller(e, 'Voir sur le mannequin', 'fort')}</p>` : ''
+}
+
+/** L'image de la tenue : les pièces assemblées, puis le mannequin quand tu l'as demandé. */
+function figure(e, tenue, items) {
+  const essai = essaiDe(e.essais, items)
+  const cle = signature(items)
+  return `<figure class="figure${e.mannequin.cours === cle ? ' creation' : ''}" data-k="${essai ? 'mannequin' : 'pieces'}">${essai
+    ? `<img src="${esc(urlPhoto(essai.img))}" alt="Mannequin portant la tenue">` : silhouette(items, e.vetements)}${legende(e, tenue, cle, essai)}</figure>`
 }
 
 function vedette(e, tenue) {
@@ -32,16 +38,18 @@ function vedette(e, tenue) {
   const p = tenue.propositions[i]
   const garde = enregistree(e, p.items)
   const off = e.occupe ? ' disabled' : ''
+  const mannequin = e.ia ? boutonHabiller(e, essaiDe(e.essais, p.items) ? 'Refaire l’image' : 'Voir sur le mannequin') : ''
   const sales = piecesDe(p.items, e.vetements).filter(v => v.dispo === false).map(v => v.nom)
-  return `<section class="vedette" data-k="vedette">${figure(e, p.items)}
+  return `<section class="vedette" data-k="vedette">${figure(e, tenue, p.items)}
     <div class="details"><div class="titre"><h3>${esc(p.titre)}</h3>
         <button class="rond" data-act="garder" data-i="${i}" aria-pressed="${garde}" aria-label="${garde ? 'Retirer des tenues enregistrées' : 'Enregistrer cette tenue'}">${icone('garder')}</button></div>
       <p>${esc(p.pourquoi)}</p>${sales.length ? `<p class="alerte">Au lavage : ${esc(sales.join(', '))}</p>` : ''}
       <ul class="lignes">${piecesDe(p.items, e.vetements).map(v => `<li data-k="l-${esc(v.id)}"><button data-act="ouvrir" data-id="${esc(v.id)}">
         <span class="mini">${image(v)}</span><span><b>${esc(v.nom)}</b><small>${esc(CATEGORIES[v.cat])}</small></span></button></li>`).join('')}</ul>
-      ${tenue.porteeLe ? `<p class="actions"><button data-act="portee" data-id="${esc(tenue.id)}" aria-pressed="true" class="portee">Portée aujourd’hui</button><button class="lien" data-act="portee" data-id="${esc(tenue.id)}" aria-pressed="true">Annuler</button></p>`
+      ${tenue.porteeLe ? `<p class="actions"><button data-act="portee" data-id="${esc(tenue.id)}" aria-pressed="true" class="portee">Portée aujourd’hui</button><button class="lien" data-act="portee" data-id="${esc(tenue.id)}" aria-pressed="true">Annuler</button>${mannequin}</p>`
     : `<p class="actions">${e.decalage === 0 ? `<button class="fort" data-act="portee" data-id="${esc(tenue.id)}" aria-pressed="false"${off}>Je la porte aujourd’hui</button>` : ''}
         <button${e.decalage === 0 ? '' : ' class="fort"'} data-act="jeu"${off}>${tenue.choisieLe ? 'Rejouer le choix' : 'Choisir entre 5 idées'}</button>
+        ${estValidee(tenue) ? mannequin : `<button data-act="porter" data-i="${i}"${off}>Je choisis celle-ci</button>`}
         <button data-act="composer"${off}>Une autre tenue</button>
         <button data-act="retoucher" data-i="${i}">Modifier</button>
         <button data-act="refuser" data-i="${i}"${off}>Pas pour moi</button></p>`}</div></section>`

@@ -3,7 +3,7 @@ import { signature } from '../moteur.js'
 import { essaiDe } from '../mannequin.js'
 import { urlPhoto } from '../stock.js'
 import { RAYONS } from './armoire.js'
-import { ORDRE, PORTANT, attente, boutonsPhoto, esc, image, piecesDe, silhouette, porterLe } from './commun.js'
+import { ORDRE, PORTANT, attente, boutonsPhoto, esc, image, majuscule, piecesDe, silhouette, porterLe } from './commun.js'
 
 const rayon = (e, cat) => {
   const pieces = e.vetements.filter(v => v.cat === cat)
@@ -17,7 +17,7 @@ const boutonsTenue = (e, off) => `<button data-act="programmer-essayage"${off}>$
 
 const portee = (e, essai, off) => `<figure class="figure" data-k="mannequin"><img src="${esc(urlPhoto(essai.img))}" alt="Mannequin portant : ${esc(noms(essai.items, e))}"></figure>
   <p class="actions">${boutonsTenue(e, off)}
-    ${e.ia && e.profil.mannequin ? `<button data-act="creer-portee"${e.mannequin.cours ? ' disabled' : ''}>Refaire l’image</button>` : ''}
+    ${e.ia ? `<button data-act="creer-portee"${e.mannequin.cours ? ' disabled' : ''}>Refaire l’image</button>` : ''}
     <button class="danger" data-act="retirer-image">${e.essayage.confirmer ? 'Confirmer la suppression' : 'Supprimer l’image'}</button></p>
   <p class="note">Image créée par une IA : les détails et la taille peuvent différer.</p>`
 
@@ -26,9 +26,8 @@ function aCreer(e, items, off) {
   const enCours = e.mannequin.cours === cle
   const echec = e.mannequin.echecs[cle]
   return `<figure class="figure${enCours ? ' creation' : ''}" data-k="pieces">${silhouette(items, e.vetements)}
-      ${enCours ? '<figcaption class="attente" role="status">Ton mannequin s’habille…</figcaption>' : echec ? `<figcaption>${esc(echec)}</figcaption>` : ''}</figure>
-    <p class="actions">${e.ia && e.profil.mannequin ? `<button class="fort" data-act="creer-portee"${e.mannequin.cours ? ' disabled' : ''}>${echec ? 'Réessayer' : 'Voir sur le mannequin'}</button>` : ''}${boutonsTenue(e, off)}</p>
-    ${e.profil.mannequin ? '' : '<p class="note">Le mannequin est en veille. Tu peux l’activer dans <a href="#profil">ton profil</a>.</p>'}`
+      ${enCours ? '<figcaption class="attente" role="status">Ton mannequin s’habille…</figcaption>' : echec ? `<figcaption>${esc(majuscule(echec))}</figcaption>` : ''}</figure>
+    <p class="actions">${e.ia ? `<button class="fort" data-act="creer-portee"${e.mannequin.cours ? ' disabled' : ''}>${echec ? 'Réessayer' : 'Voir sur le mannequin'}</button>` : ''}${boutonsTenue(e, off)}</p>`
 }
 
 const galerie = e => (e.essais.length ? `<section class="bloc essais"><h3>Déjà portées</h3><ul>${e.essais.map(x =>

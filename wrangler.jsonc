@@ -20,7 +20,7 @@
     "MODELE_MANNEQUIN": "@cf/black-forest-labs/flux-2-klein-9b",
     "MODELE_TEXTE": "@cf/google/gemma-4-26b-a4b-it",
     "LIMITE_VETEMENTS": "100",
-    "LIMITE_MANNEQUINS": "2",
+    "LIMITE_MANNEQUINS": "3",
     "LIMITE_TEXTES": "150"
   }
 }
