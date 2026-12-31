@@ -1,0 +1,186 @@
+/* Écran Tenue */
+#demande{position:relative;margin-bottom:14px}
+#demande input{height:56px;padding-right:62px;border-radius:28px;padding-left:22px}
+#demande button{position:absolute;right:6px;top:6px}
+.vedette{display:grid;gap:20px}
+.figure{position:relative;margin:0;aspect-ratio:3/4;border-radius:28px;background:var(--gris);overflow:hidden}
+.figure>img{object-fit:cover}
+.figure figcaption{position:absolute;inset:auto 12px 12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 8px;padding:10px 16px;border-radius:20px;background:rgb(255 255 255/.9);font-size:14px;text-align:center}
+.figure .note{position:absolute;inset:auto 12px 60px;text-align:center}
+.invite{display:grid;place-items:center;padding:32px;color:var(--doux);text-align:center}
+.titre h3{font-size:28px}
+.details>p{color:var(--doux)}
+.lignes{margin:16px -10px 0}
+.lignes button{width:100%;justify-content:flex-start;gap:14px;padding:6px 10px;border-radius:16px;background:none;text-align:start}
+.lignes li+li{box-shadow:0 -1px var(--fin)}
+.mini{flex:none;width:52px;height:60px;padding:5px;border-radius:12px;background:var(--gris)}
+.lignes b{display:block;font-weight:500;line-height:1.25}
+.bande{margin-top:48px}
+.carrousel{display:flex;gap:12px;scroll-snap-type:x proximity;padding-block:2px}
+.carrousel>li{flex:0 0 min(250px,64vw);scroll-snap-align:start}
+.idee{display:block;width:100%;padding:0;border-radius:24px;background:none!important;text-align:start}
+.idee b{display:block;margin:10px 4px 0;font-weight:500;line-height:1.25}.idee small{margin-left:4px;color:var(--accent)}
+.fleches{display:none;gap:8px}
+.temperature{margin:4px 0;color:var(--doux)}.temperature b{margin-right:6px;color:var(--encre);font-size:52px;line-height:1.1;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+
+/* Tenue assemblée : la couche visible se pose sur le bas, comme sur soi. */
+.silhouette{display:block;position:relative;aspect-ratio:3/4;border-radius:24px;background:var(--gris);overflow:hidden}
+.pose{position:absolute;min-height:0;padding:0;border-radius:12px;background:none!important;display:grid;place-items:center}
+.pose img{position:absolute;inset:0}
+.pose.dessus{left:21%;top:3%;width:58%;height:49%}
+.pose.piece{left:22%;top:4%;width:56%;height:70%}
+.pose.bas{left:26%;top:44%;width:48%;height:54%}.pose.bas img{object-position:top}
+.pose.chaussures{left:71%;top:74%;width:25%;height:22%}
+.avec-cote .dessus,.avec-cote .piece{left:3%}.avec-cote .bas{left:8%}
+.avec-cote .chaussures{left:62%;top:70%;width:32%;height:26%}
+.pose.cote{left:62%;width:35%;height:30%}.pose.c0{top:5%}.pose.c1{top:37%}
+.pose.c2{left:3%;top:77%;width:20%;height:19%}.pose.c3{left:44%;top:3%;width:16%;height:14%}.pose.c4{left:3%;top:55%;width:16%;height:16%}
+
+/* Dressing */
+#recherche+.puces{margin-block:12px 4px}
+.filtres{position:sticky;top:var(--haut);z-index:4;margin:0 calc(-1*var(--bord));padding:0 var(--bord);background:rgb(255 255 255/.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--trait)}
+.sommaire{position:relative;display:flex;gap:4px;margin-inline:calc(-1*var(--bord));padding-inline:calc(var(--bord) - 12px)}
+.sommaire button{position:relative;flex:none;min-height:54px;padding:0 12px;border-radius:0;background:none!important;color:#515154;font-size:17px;font-weight:500;gap:6px}
+.sommaire button small{font-variant-numeric:tabular-nums}
+.sommaire button::after{content:"";position:absolute;inset:auto 12px 0;height:3px;border-radius:3px 3px 0 0;background:var(--accent);opacity:0;transition:opacity var(--doucement)}
+.sommaire [aria-current]{color:var(--encre);font-weight:600}.sommaire [aria-current]::after{opacity:1}
+.rayons{display:grid}
+.rayon{padding:28px 0 36px;scroll-margin-top:calc(var(--haut) + 54px)}
+.rayon+.rayon{border-top:1px solid var(--trait)}
+.rayon h3{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:28px;font-weight:700}
+.rayon h3 small{margin:0;font-size:15px;letter-spacing:0;white-space:nowrap}
+.piece small{display:block;margin:0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(168px,44%),1fr));gap:24px 12px;margin-top:14px}
+.piece:is(button){display:block;width:100%;padding:0;border-radius:20px;background:none!important;text-align:start}
+.photo{display:block;aspect-ratio:4/5;margin-bottom:10px;padding:12px;border-radius:20px;background:var(--gris);overflow:hidden;transition:background-color var(--doucement)}
+.piece b{display:block;margin:0 4px 2px;font-size:16px;font-weight:500;line-height:1.25;overflow-wrap:anywhere}
+.piece .tags{margin:0 4px}.piece .statut{margin:0 4px;color:var(--accent)}
+.lave img,.lave .sans-photo{opacity:.35}
+.looks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:36px 16px}
+.carte{display:flex;flex-direction:column}.carte>h3{margin-top:14px}.carte>h3:first-child{margin:0}.carte>small{margin:2px 0 8px}
+.planche{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.planche li{aspect-ratio:4/5}
+.planche button,.avec button{width:100%;height:100%;padding:8px;border-radius:16px}
+.achats{display:grid;gap:36px;margin-top:20px}
+.achats>li{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px}
+.avec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-content:center}.avec button{aspect-ratio:4/5;height:auto}
+
+/* Fiche d'une pièce */
+#fiche form,.fiche-look{display:flex;flex-wrap:wrap}
+.fiche-photo,.fiche-look>img{flex:1 1 300px;width:auto;height:min(520px,42vh);padding:28px;background:var(--gris)}
+.fiche-look>img{padding:0}
+.champs{flex:1.3 1 320px;padding:24px 24px 28px}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+fieldset{margin:18px 0 0;padding:0;border:0}legend{padding:0;font-size:14px;color:var(--doux)}
+.nuancier{display:grid;grid-template-columns:repeat(auto-fill,44px);gap:2px 4px;margin:4px -6px 0}
+.couleur{position:relative;display:grid;place-items:center;width:44px;height:44px;margin:0;cursor:pointer}
+.couleur input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.couleur i{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px rgb(0 0 0/.14)}
+.couleur input:checked+i{outline:2px solid var(--accent);outline-offset:3px}
+.couleur input:focus-visible+i{outline:3px solid var(--encre);outline-offset:3px}
+.cases{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin-top:12px}
+.case{display:flex;align-items:center;gap:10px;min-height:44px;margin:0;color:var(--encre);font-size:15px}
+.pied{position:sticky;bottom:0;flex:1 0 100%;display:flex;justify-content:flex-end;gap:8px;max-width:none;margin:0;padding:12px 24px max(12px,env(safe-area-inset-bottom));background:rgb(255 255 255/.94);border-top:1px solid var(--fin)}
+
+/* Essayage et Studio */
+.cabine,.atelier{display:grid;gap:24px;align-items:start}
+.colonne{display:grid;gap:16px}
+.scene .note{margin-top:12px}
+.etagere+.etagere{margin-top:18px}.etagere h4{margin-bottom:8px;font-weight:500;color:var(--doux)}
+.cintres{display:flex;gap:8px;margin-inline:-20px;padding:3px 20px}
+.cintres button{flex:none;width:76px;height:94px;padding:7px;border-radius:16px;background:#fff}
+.cintres button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--accent)}
+.essais ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:12px}
+.essais button{width:100%;aspect-ratio:3/4;padding:0;border-radius:16px;overflow:hidden}.essais img{object-fit:cover}
+.toile{position:relative;aspect-ratio:1;border-radius:28px;background:var(--gris);overflow:hidden;margin-bottom:12px}
+.toile p{position:absolute;inset:0;display:grid;place-items:center;margin:0;max-width:none;color:var(--doux)}
+.posee{position:absolute;width:32%;height:38%;padding:4px;border-radius:16px;background:none!important;transform:translate(-50%,-50%);touch-action:none;cursor:grab}
+.p-chaussures{width:28%;height:26%}.p-accessoire{width:24%;height:22%}.p-veste,.p-haut,.p-maille{width:40%;height:44%}.p-piece{width:42%;height:66%}.p-bas{width:36%;height:52%}
+.manque{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;margin-top:8px;font-size:15px}.alerte{color:#a13a00!important;font-weight:500}
+.posee.active{box-shadow:inset 0 0 0 2px var(--accent)}
+.outils .actions{margin-top:8px}
+.avis{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px}.avis li{margin-top:4px}.avis h4{margin-top:12px}
+.cadran{display:grid;place-content:center;justify-items:center;width:92px;height:92px;border-radius:50%;background:radial-gradient(#fff 60%,transparent 61%),conic-gradient(var(--accent) var(--part),var(--fin) 0)}
+.cadran b{font-size:32px;line-height:1;font-weight:600;font-variant-numeric:tabular-nums}
+.semaine{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;align-items:center;margin-top:12px}.semaine label{margin:0}
+
+/* Images en préparation */
+.creation img,.fantome,.travail{animation:pouls 1.4s ease-in-out infinite alternate}
+@keyframes pouls{to{opacity:.5}}
+@media(prefers-reduced-motion:reduce){.creation img,.fantome,.travail{animation:none}}
+
+/* Appareil photo, plein écran */
+#camera{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;background:#000;color:#fff;overflow:hidden}
+#viseur{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#camera.eclair::after{content:"";position:absolute;inset:0;background:#fff;opacity:.7}
+#camera-message{position:absolute;inset:0;display:grid;place-content:center;max-width:none;margin:0;padding:0 32px 120px;text-align:center}
+#camera .conseil,#camera-compte{position:absolute;inset:calc(16px + env(safe-area-inset-top)) 0 auto;width:fit-content;max-width:none;margin:0 auto;padding:6px 14px;border-radius:16px;background:rgb(0 0 0/.5);font-size:14px}
+#camera-compte{inset:auto 0 calc(136px + env(safe-area-inset-bottom))}#camera-compte:empty{display:none}
+.commandes{position:absolute;inset:auto 0 0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;justify-items:center;padding:20px 12px calc(24px + env(safe-area-inset-bottom));background:rgb(0 0 0/.45)}
+.commandes button{background:none!important;color:#fff}
+#declencheur{width:76px;height:76px;padding:0;border-radius:50%;background:#fff!important;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 6px #000}
+.depuis img{width:44px;height:44px;border-radius:10px;object-fit:cover}
+#camera.refusee :is(#declencheur,.conseil){visibility:hidden}
+
+@media(min-width:800px){
+  .vedette{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+  .figure{width:min(100%,max(240px,calc((100dvh - 120px)*.75)));margin-inline:auto}
+  .titre h3{font-size:32px}.bande .titre h3{font-size:28px}
+  .fleches{display:flex}
+  .cabine{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}.scene{position:sticky;top:76px}
+  .scene .figure{width:min(100%,max(210px,calc((100dvh - 240px)*.75)))}
+  .atelier{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px}
+  .fiche-photo,.fiche-look>img{height:auto;max-height:none}.fiche-photo img{position:sticky;top:28px;height:min(560px,60vh)}
+}
+@media(max-width:799px){.tete{align-items:center}}
+
+/* Les pièces se lisent sur du blanc, avec un simple filet. */
+.photo,.silhouette,.mini,.fiche-photo,.planche button,.avec button{background:#fff!important}
+.photo,.silhouette,.mini,.planche button,.avec button{box-shadow:inset 0 0 0 1px var(--fin)}
+@media(hover:hover){.piece:hover .photo{box-shadow:inset 0 0 0 1px var(--trait)}}
+.preparation{display:flex;align-items:center;justify-content:space-between;max-width:none;margin:-4px 0 16px;padding:8px 10px 8px 18px;border-radius:22px;background:var(--gris);font-size:15px}
+
+/* Essayage sur téléphone : la tenue reste visible en haut pendant qu'on choisit les pièces dessous. */
+@media(max-width:799px){
+  .scene:not(:has([data-k=mannequin])){position:sticky;top:0;z-index:4;display:grid;grid-template-columns:168px minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 16px;min-height:248px;margin:0 calc(-1*var(--bord));padding:12px var(--bord);background:rgb(255 255 255/.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--trait)}
+  .scene:not(:has([data-k=mannequin])) .figure{grid-row:1/3;height:224px;border-radius:20px}
+  .scene:not(:has([data-k=mannequin])) .invite{grid-column:1/3;aspect-ratio:auto}
+  .scene:not(:has([data-k=mannequin])) .actions{align-content:start;flex-direction:column;margin:0}
+  .cabine{gap:16px}
+}
+@media(max-width:360px){
+  .scene:not(:has([data-k=mannequin])){grid-template-columns:132px minmax(0,1fr);gap:0 12px;min-height:200px}
+  .scene:not(:has([data-k=mannequin])) .figure{height:176px}
+  .scene button{padding-inline:12px;font-size:15px}
+}
+
+/* Suivi des ajouts : une ligne par pièce, avec ses trois étapes. */
+.volets{max-width:420px;margin-top:20px}.volets small{color:inherit;font-variant-numeric:tabular-nums}
+.etat-ajouts{padding:16px 20px;border-radius:22px;background:var(--gris);max-width:none}
+.liste-ajouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:0 32px}
+.ajout{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--fin)}
+.ajout .photo{width:104px;height:128px;min-height:0;padding:0;border-radius:16px;overflow:hidden}
+.ajout p{margin:2px 0 10px}.ajout .actions{margin:12px 0 0}.souci{font-size:14px;color:var(--alerte)}
+.etapes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0;padding:0;list-style:none;font-size:12px;line-height:1.25;letter-spacing:0;color:var(--doux)}
+.etapes li{padding-top:7px;border-top:4px solid var(--fin)}
+.etapes .faite{border-color:var(--accent);color:var(--encre)}
+.etapes .active{border-color:color-mix(in srgb,var(--accent) 40%,var(--fin));color:var(--encre)}
+.ajouts h3{margin:36px 0 16px}
+
+/* Semaine, valise, lavage et refus */
+.jours{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,45%),1fr));gap:24px 12px}
+.jours .idee small,.valise .idee small{display:block;margin:2px 4px 0;color:var(--doux)}.jours .idee .faite{color:var(--accent);font-weight:600}
+.silhouette.libre{display:grid;place-items:center;padding:16px;color:var(--doux);font-size:14px;text-align:center}
+.valise,.lavage{margin-top:40px}.valise>*{max-width:none}.valise h4{margin:24px 0 10px}
+.valise .etat-ajouts{background:#fff}
+.lavage{margin:0 0 24px}
+.liste-valise,.lavage ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:8px 24px}
+.liste-valise button,.lavage li button{width:100%;justify-content:flex-start;gap:12px;padding:6px 14px 6px 6px;border-radius:16px;background:#fff;text-align:start;font-size:15px;line-height:1.25}
+.liste-valise li+li{margin-top:6px}
+.liste-valise button>:nth-child(2),.lavage li button>:nth-child(2){flex:1}
+:is(.liste-valise,.lavage li) button::after{content:"";flex:none;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--trait)}
+:is(.liste-valise,.lavage li) button[aria-pressed=true]::after{box-shadow:none;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6.500 11.500 3 3 6-7'/%3E%3C/svg%3E")}
+.imposee{display:flex;align-items:center;gap:12px;max-width:none;margin:-6px 0 20px;padding:6px 14px 6px 6px;border-radius:18px;background:var(--gris);font-size:15px}
+.imposee .mini{width:40px;height:46px;padding:3px}.imposee>:nth-child(2){flex:1}
+.portee{background:var(--encre);color:#fff}
+.appris{display:grid;gap:6px;margin-bottom:4px}
+@media(min-width:800px){.jours{grid-template-columns:repeat(7,minmax(0,1fr))}}

@@ -1,0 +1,27 @@
+/* Le choix du soir : cartes à glisser, puis duels. */
+.tete-jeu{flex-wrap:nowrap;align-items:center;margin-bottom:14px}.tete-jeu>button{flex:none}
+.jeu{max-width:760px;margin-inline:auto}
+.pile{position:relative;height:clamp(190px,calc(100dvh - var(--barre) - 300px),620px);max-width:440px;margin-inline:auto}
+.carte-jeu{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:28px;background:#fff;box-shadow:0 0 0 1px var(--fin),0 10px 30px rgb(0 0 0/.08);transform:scale(.95) translateY(14px);transition:transform 220ms ease-out;user-select:none;-webkit-user-select:none}
+.carte-jeu.active{z-index:1;transform:none;cursor:grab;touch-action:pan-y}
+.carte-jeu.tenue{cursor:grabbing;transition:none}
+.carte-jeu img{pointer-events:none}
+.carte-jeu h3{font-size:19px;text-align:center}
+.vue-carte{flex:1;min-height:0;display:grid;place-items:center}
+.vue-carte .silhouette{height:100%;max-width:100%;box-shadow:none}
+.tampon{position:absolute;top:24px;padding:4px 16px;border:3px solid;border-radius:14px;background:#fff;font-size:26px;font-weight:700}
+.tampon.oui{left:22px;color:#18794e;opacity:var(--oui,0);transform:rotate(-10deg)}
+.tampon.non{right:22px;color:var(--alerte);opacity:var(--non,0);transform:rotate(10deg)}
+.reponses{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:26px}
+.grand{width:64px;height:64px}.grand svg{width:28px;height:28px}
+.grand.oui{background:#18794e;color:#fff}.grand.non{color:var(--alerte)}
+@media(hover:hover){.grand.oui:not(:disabled):hover{background:#126340!important}}
+.duel{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rivale{display:block;padding:0 0 12px;border-radius:24px;background:none!important;text-align:center}
+.rivale b{display:block;margin:12px 4px 0;font-weight:500;line-height:1.25}
+.vs{position:absolute;z-index:1;left:50%;top:min(32vw,240px);display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--encre);color:#fff;font-weight:700;transform:translate(-50%,-50%);pointer-events:none}
+@media(hover:hover){.rivale:hover .silhouette{box-shadow:inset 0 0 0 2px var(--accent)}}
+@media(min-width:800px){.duel{gap:32px}.pile{height:clamp(190px,calc(100dvh - 330px),620px)}}
+@media(prefers-reduced-motion:reduce){.carte-jeu{transition:none}}
+/* Téléphone couché : les réponses se rangent à côté de la carte. */
+@media(max-height:480px) and (min-width:560px){.jeu[data-k=jeu-tri]{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center}.pile{width:100%;height:max(190px,calc(100dvh - 190px))}.jeu[data-k=jeu-tri] .reponses{margin:0}}

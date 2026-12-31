@@ -1,0 +1,26 @@
+{
+  // Hébergement Cloudflare (offre gratuite). Le mot de passe n'est jamais écrit ici :
+  // il s'ajoute avec « npx wrangler secret put MOT_DE_PASSE ».
+  "name": "ma-garde-robe",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  // Les identifiants « preview » gardent la version du Mac séparée de celle en ligne.
+  "d1_databases": [{ "binding": "BASE", "database_name": "garde-robe", "database_id": "28d70cfd-9b76-4792-a3cd-b610327f0719", "preview_database_id": "BASE", "migrations_dir": "migrations" }],
+  "kv_namespaces": [{ "binding": "PHOTOS", "id": "a43a341c88cf4e47a4f5497b06a550d8", "preview_id": "PHOTOS" }],
+  // IA gratuite : 10 000 unités par jour. Au-delà, Cloudflare refuse sans facturer (offre Free).
+  "ai": { "binding": "AI", "remote": true },
+  // Un réveil par heure : le serveur n'agit qu'à l'heure choisie dans le profil (heure de Paris).
+  "triggers": { "crons": ["0 * * * *"] },
+  "vars": {
+    // …-9b : environ 7 images par jour. …-4b : environ 80 par jour.
+    "MODELE_VETEMENT": "@cf/black-forest-labs/flux-2-klein-4b",
+    "MODELE_MANNEQUIN": "@cf/black-forest-labs/flux-2-klein-9b",
+    "MODELE_TEXTE": "@cf/google/gemma-4-26b-a4b-it",
+    "LIMITE_VETEMENTS": "100",
+    "LIMITE_MANNEQUINS": "2",
+    "LIMITE_TEXTES": "150"
+  }
+}

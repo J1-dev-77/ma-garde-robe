@@ -1,0 +1,16 @@
+node_modules
+.wrangler
+.DS_Store
+
+# Secrets : jamais sur GitHub
+.dev.vars*
+.env*
+
+# Vêtements, photos et sauvegardes personnelles : jamais sur GitHub
+donnees
+*.jpg
+*.jpeg
+*.webp
+*.heic
+*.sql
+!migrations/*.sql

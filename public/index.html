@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mon dressing</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/ecrans.css">
+<link rel="stylesheet" href="css/choix.css">
+</head>
+<body>
+<header><h1>Mon dressing</h1><a class="rond" href="#profil" data-icone="profil" aria-label="Mon profil"></a></header>
+<p id="bandeau" role="status" popover="manual"></p>
+<main id="vue"><p>Ouverture du dressing…</p></main>
+<nav aria-label="Sections">
+  <a href="#tenue" data-icone="tenue">Tenue</a>
+  <a href="#armoire" data-icone="armoire">Dressing</a>
+  <button data-act="ajouter" data-icone="photo" aria-label="Ajouter un vêtement"></button>
+  <a href="#essayage" data-icone="essayage">Essayage</a>
+  <a href="#studio" data-icone="studio">Studio</a>
+</nav>
+<dialog id="fiche" aria-labelledby="fiche-titre"></dialog>
+<dialog id="camera" aria-label="Appareil photo">
+  <video id="viseur" playsinline muted></video>
+  <p id="camera-message" role="status"></p>
+  <p class="conseil">Une seule pièce, bien à plat ou sur cintre</p>
+  <div class="commandes">
+    <button data-act="galerie-camera" class="depuis" aria-label="Choisir dans mes photos"><img id="camera-derniere" alt="" hidden><span>Photos</span></button>
+    <button id="declencheur" data-act="declencher" aria-label="Prendre la photo"></button>
+    <button data-act="fermer-camera">Terminé</button>
+  </div>
+  <p id="camera-compte" role="status"></p>
+</dialog>
+<input type="file" id="photos-galerie" aria-label="Photos de vêtements" accept="image/jpeg,image/png,image/webp" multiple hidden>
+<input type="file" id="photo-appareil" aria-label="Photo d’un vêtement" accept="image/*" capture="environment" hidden>
+<input type="file" id="photo-look" aria-label="Photo de ton look" accept="image/jpeg,image/png,image/webp" hidden>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
